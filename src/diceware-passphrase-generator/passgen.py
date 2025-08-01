@@ -16,13 +16,17 @@ def get_word(wordlist: list[dict[str, str]], index: int) -> str:
 
 
 def passphrase_generation(number_of_words: int, wordlist_name: str):
+    """
+    Generates and RETURNS a single passphrase composed of `number_of_words`
+    drawn from the specified `wordlist_name`.
+    """
     wordlist = wordlist_loader.load_lines_from_file(wordlist_name)
-    passphrase = ""
+    words = []
 
     for i in range(number_of_words):
         number = dice.generate_string_of_numbers()
         index = find_index(wordlist, number)
         word = get_word(wordlist, index).capitalize()
-        passphrase += word
+        words.append(word)
 
-    print(passphrase)
+    return "".join(words)

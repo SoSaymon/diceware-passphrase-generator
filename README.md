@@ -11,9 +11,9 @@ To use this tool, you need to have Python 3 installed on your system.
 ### Source
 
 1. To install the tool from source, clone the repository.
-    ```bash
-    git clone https://github.com/SoSaymon/diceware-passphrase-generator.git
-    ```
+   ```bash
+   git clone https://github.com/SoSaymon/diceware-passphrase-generator.git
+   ```
 2. You can also download the repository as a ZIP file and extract it.
 
 ### Releases
@@ -24,32 +24,36 @@ To use this tool, you need to have Python 3 installed on your system.
 ### Pip
 
 1. Install the tool using pip.
-    ```bash
-    pip install diceware-passphrase-generator
-    ```
+   ```bash
+   pip install diceware-passphrase-generator
+   ```
 
 ### Docker
 
 1. Pull the Docker image.
-    ```bash
-    docker pull sosaymon/diceware-passphrase-generator
-    ```
+   ```bash
+   docker pull sosaymon/diceware-passphrase-generator
+   ```
 2. Run the Docker container.
-    ```bash
-    docker run -it sosaymon/diceware-passphrase-generator
-    ```
+   ```bash
+   docker run -it sosaymon/diceware-passphrase-generator
+   ```
 
 ## Usage
 
 Run the `diceware.py` script with the desired options to generate a passphrase.
+
 ```bash
-python diceware.py [-h] [-w NUMBER OF WORDS] [--wordlist=wordlist.txt]
+python diceware.py [-h] [-w NUMBER OF WORDS] [--wordlist=wordlist.txt] [-n COUNT] [-o OUTPUT_FILE]
 ```
+
 ### Options
 
 - `-h, --help`: Show the help message and exit.
 - `-w NUMBER OF WORDS, --words=NUMBER OF WORDS`: Specify the number of words in the passphrase.
 - `--wordlist=wordlist.txt`: Specify the wordlist file to use for generating the passphrase. If not provided, the default wordlist (`wordlist.txt`) will be used.
+- `-n COUNT, --count=COUNT`: How many passphrases to generate (default: 1).
+- `-o OUTPUT_FILE, --output=OUTPUT_FILE`: Write all generated passphrases to the given file, one per line.
 
 If you don't specify the options when running the script, an interactive prompt will ask you for the number of words and the wordlist.
 
@@ -59,12 +63,23 @@ The tool uses a wordlist file containing a set of words. If you want to use a cu
 
 ## Example
 
+### Single passphrase
+
 Here's an example of how to use the tool:
 
 ```bash
 python diceware.py -w 6
 ```
+
 This command will generate a passphrase consisting of 6 random words from the default wordlist.
+
+### Bulk generation
+
+Generate 50 six-word passphrases and save them to passphrases.txt:
+
+```bash
+python diceware.py -w 6 -n 50 -o passphrases.txt
+```
 
 ## Disclaimer
 
@@ -88,7 +103,6 @@ If you have any questions or suggestions regarding the BMI Calculator, please fe
 
 - Author: SoSaymon
 - Email: [szymon.chirowski@protonmail.com](mailto:szymon.chirowski@protonmail.com)
-
 
 ## License
 
